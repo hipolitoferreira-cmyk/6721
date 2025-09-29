@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6721 Produções - Eventos com Alma e Propósito</title>
+    <meta name="description" content="6721 Produções - Representação de Artistas, Booking, Turnês, Festivais e Eventos Privados">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .gradient-text { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .hidden { display: none; }
+        .admin-edit { border: 2px dashed #3b82f6; padding: 10px; margin: 10px 0; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navegação -->
+    <nav class="bg-black text-white sticky top-0 z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-center py-3">
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-bold text-cyan-400">6721 Produções</h1>
+                </div>
+                
+                <button onclick="toggleMobileMenu()" class="md:hidden text-white">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+                
+                <div id="desktop-menu" class="hidden md:flex space-x-6">
+                    <a href="#home" onclick="showPage('home')" class="hover:text-cyan-400 transition">Início</a>
+                    <a href="#sobre" onclick="showPage('sobre')" class="hover:text-cyan-400 transition">Sobre</a>
+                    <a href="#eventos" onclick="showPage('eventos')" class="hover:text-cyan-400 transition">Eventos</a>
+                    <a href="#galeria" onclick="showPage('galeria')" class="hover:text-cyan-400 transition">Galeria</a>
+                    <a href="#noticias" onclick="showPage('noticias')" class="hover:text-cyan-400 transition">Notícias</a>
+                    <a href="#contactos" onclick="showPage('contactos')" class="hover:text-cyan-400 transition">Contactos</a>
+                    <button onclick="toggleAdmin()" id="admin-btn" class="text-orange-400 hover:text-orange-300">Admin</button>
+                </div>
+            </div>
+            
+            <div id="mobile-menu" class="hidden md:hidden pb-4 space-y-2">
+                <a href="#home" onclick="showPage('home'); toggleMobileMenu()" class="block py-2 hover:bg-gray-800 px-4 rounded">Início</a>
+                <a href="#sobre" onclick="showPage('sobre'); toggleMobileMenu()" class="block py-2 hover:bg-gray-800 px-4 rounded">Sobre</a>
+                <a href="#eventos" onclick="showPage('eventos'); toggleMobileMenu()" class="block py-2 hover:bg-gray-800 px-4 rounded">Eventos</a>
+                <a href="#galeria" onclick="showPage('galeria'); toggleMobileMenu()" class="block py-2 hover:bg-gray-800 px-4 rounded">Galeria</a>
+                <a href="#noticias" onclick="showPage('noticias'); toggleMobileMenu()" class="block py-2 hover:bg-gray-800 px-4 rounded">Notícias</a>
+                <a href="#contactos" onclick="showPage('contactos'); toggleMobileMenu()" class="block py-2 hover:bg-gray-800 px-4 rounded">Contactos</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Página Inicial -->
+    <div id="page-home" class="page">
+        <div class="relative h-96 md:h-[500px] overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1200" alt="Banner" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-purple-900/80 to-orange-600/80 flex items-center justify-center">
+                <div class="text-center text-white px-4">
+                    <h2 class="text-4xl md:text-6xl font-bold mb-4">Produzimos eventos com alma e propósito</h2>
+                    <p class="text-xl md:text-2xl mb-6">Cultura, música e solidariedade em cada momento</p>
+                    <button onclick="showPage('eventos')" class="bg-orange-500 hover:bg-orange-600 text-white px-8 py-3 rounded-full text-lg font-semibold transition transform hover:scale-105">
+                        Ver Próximos Eventos
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 py-16">
+            <h3 class="text-3xl font-bold text-center mb-12 text-purple-900">Próximos Eventos</h3>
+            <div id="home-events" class="grid md:grid-cols-3 gap-8"></div>
+        </div>
+    </div>
+
+    <!-- Página Sobre -->
+    <div id="page-sobre" class="page hidden">
+        <div class="max-w-7xl mx-auto px-4 py-16">
+            <h2 class="text-4xl font-bold text-center mb-8 text-purple-900">Sobre Nós</h2>
+            
+            <div class="admin-only hidden">
+                <textarea id="mission-text" class="w-full p-4 border rounded mb-6" rows="4"></textarea>
+                <button onclick="saveMission()" class="bg-blue-500 text-white px-6 py-2 rounded">Guardar</button>
+            </div>
+            
+            <p id="mission-display" class="text-lg text-gray-700 text-center max-w-3xl mx-auto mb-12">
+                A 6721 Produções nasceu com o objetivo de criar eventos memoráveis que unem entretenimento, cultura e solidariedade. Acreditamos que cada evento pode fazer a diferença na comunidade.
+            </p>
+            
+            <div class="bg-gradient-to-r from-cyan-50 to-blue-50 p-8 rounded-xl shadow-lg mb-12 max-w-4xl mx-auto">
+                <h3 class="text-2xl font-bold text-center mb-6 text-gray-800">Nossos Serviços</h3>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="flex items-center bg-white p-4 rounded-lg shadow">
+                        <span class="text-lg font-medium text-gray-700">🌟 Representação de Artistas</span>
+                    </div>
+                    <div class="flex items-center bg-white p-4 rounded-lg shadow">
+                        <span class="text-lg font-medium text-gray-700">📅 Booking</span>
+                    </div>
+                    <div class="flex items-center bg-white p-4 rounded-lg shadow">
+                        <span class="text-lg font-medium text-gray-700">🎶 Turnês</span>
+                    </div>
+                    <div class="flex items-center bg-white p-4 rounded-lg shadow">
+                        <span class="text-lg font-medium text-gray-700">🎪 Festivais</span>
+                    </div>
+                    <div class="flex items-center bg-white p-4 rounded-lg shadow col-span-2">
+                        <span class="text-lg font-medium text-gray-700">🎉 Eventos Privados</span>
+                    </div>
+                </div>
+            </div>
+            
+            <h3 class="text-2xl font-bold text-center mb-6 text-purple-900">Nossos Valores</h3>
+            <div class="grid md:grid-cols-4 gap-6">
+                <div class="bg-gradient-to-br from-purple-100 to-orange-100 p-6 rounded-lg text-center shadow-md">
+                    <div class="text-6xl mb-4">❤️</div>
+                    <h4 class="font-bold text-purple-900">Cultura e Arte</h4>
+                </div>
+                <div class="bg-gradient-to-br from-purple-100 to-orange-100 p-6 rounded-lg text-center shadow-md">
+                    <div class="text-6xl mb-4">🤝</div>
+                    <h4 class="font-bold text-purple-900">Solidariedade Social</h4>
+                </div>
+                <div class="bg-gradient-to-br from-purple-100 to-orange-100 p-6 rounded-lg text-center shadow-md">
+                    <div class="text-6xl mb-4">👥</div>
+                    <h4 class="font-bold text-purple-900">Comunidade Ativa</h4>
+                </div>
+                <div class="bg-gradient-to-br from-purple-100 to-orange-100 p-6 rounded-lg text-center shadow-md">
+                    <div class="text-6xl mb-4">🌱</div>
+                    <h4 class="font-bold text-purple-900">Sustentabilidade</h4>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Página Eventos -->
+    <div id="page-eventos" class="page hidden">
+        <div class="max-w-7xl mx-auto px-4 py-16">
+            <h2 class="text-4xl font-bold text-center mb-12 text-purple-900">Eventos</h2>
+            
+            <div class="mb-16">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-2xl font-bold text-purple-900">Próximos Eventos</h3>
+                    <button onclick="addEvent('future')" class="admin-only hidden bg-green-500 text-white px-4 py-2 rounded">
+                        ➕ Adicionar
+                    </button>
+                </div>
+                <div id="future-events" class="grid md:grid-cols-2 gap-8"></div>
+            </div>
+            
+            <div>
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-2xl font-bold text-purple-900">Eventos Passados</h3>
+                    <button onclick="addEvent('past')" class="admin-only hidden bg-green-500 text-white px-4 py-2 rounded">
+                        ➕ Adicionar
+                    </button>
+                </div>
+                <div id="past-events" class="grid md:grid-cols-3 gap-6"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Página Galeria -->
+    <div id="page-galeria" class="page hidden">
+        <div class="max-w-7xl mx-auto px-4 py-16">
+            <h2 class="text-4xl font-bold text-center mb-12 text-purple-900">Galeria</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <img src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=600" class="w-full h-64 object-cover rounded-lg shadow-lg card-hover" alt="Evento 1">
+                <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=600" class="w-full h-64 object-cover rounded-lg shadow-lg card-hover" alt="Evento 2">
+                <img src="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=600" class="w-full h-64 object-cover rounded-lg shadow-lg card-hover" alt="Evento 3">
+                <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600" class="w-full h-64 object-cover rounded-lg shadow-lg card-hover" alt="Evento 4">
+                <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=600" class="w-full h-64 object-cover rounded-lg shadow-lg card-hover" alt="Evento 5">
+                <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?w=600" class="w-full h-64 object-cover rounded-lg shadow-lg card-hover" alt="Evento 6">
+            </div>
+        </div>
+    </div>
+
+    <!-- Página Notícias -->
+    <div id="page-noticias" class="page hidden">
+        <div class="max-w-7xl mx-auto px-4 py-16">
+            <h2 class="text-4xl font-bold text-center mb-12 text-purple-900">Notícias & Destaques</h2>
+            <div id="news-list" class="grid md:grid-cols-3 gap-8"></div>
+        </div>
+    </div>
+
+    <!-- Página Contactos -->
+    <div id="page-contactos" class="page hidden">
+        <div class="max-w-4xl mx-auto px-4 py-16">
+            <h2 class="text-4xl font-bold text-center mb-12 text-purple-900">Contactos</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-lg shadow-lg">
+                    <h3 class="text-2xl font-bold mb-6 text-purple-900">Entre em Contacto</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <p class="font-semibold text-gray-700 mb-2">📧 Email:</p>
+                            <a href="mailto:6721.producoes@gmail.com" class="text-cyan-600 hover:text-cyan-700">
+                                6721.producoes@gmail.com
+                            </a>
+                        </div>
+                        
+                        <div>
+                            <p class="font-semibold text-gray-700 mb-2">📞 Telefones:</p>
+                            <a href="tel:910211112" class="text-cyan-600 hover:text-cyan-700 block mb-2">910 211 112</a>
+                            <a href="tel:910213808" class="text-cyan-600 hover:text-cyan-700 block">910 213 808</a>
+                        </div>
+                        
+                        <div>
+                            <p class="font-semibold text-gray-700 mb-2">📍 Localização:</p>
+                            <p class="text-gray-600">Espinho, Aveiro, Portugal</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 pt-6 border-t">
+                        <h4 class="font-bold mb-3 text-gray-700">🌐 Redes Sociais</h4>
+                        <div class="space-y-2">
+                            <p class="text-gray-600"><span class="font-medium">Instagram:</span> @6721producoes</p>
+                            <p class="text-gray-600"><span class="font-medium">Facebook:</span> 6721Producoes</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-8 rounded-lg shadow-lg">
+                    <h3 class="text-2xl font-bold mb-6 text-purple-900">Envie uma Mensagem</h3>
+                    <div class="space-y-4">
+                        <input type="text" placeholder="Nome" class="w-full p-3 border rounded">
+                        <input type="email" placeholder="Email" class="w-full p-3 border rounded">
+                        <input type="tel" placeholder="Telefone" class="w-full p-3 border rounded">
+                        <textarea placeholder="Mensagem" rows="4" class="w-full p-3 border rounded"></textarea>
+                        <button onclick="sendMessage()" class="w-full bg-gradient-to-r from-cyan-500 to-blue-600 text-white py-3 rounded hover:from-cyan-600 hover:to-blue-700 transition font-semibold">
+                            Enviar Mensagem
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 bg-gradient-to-r from-purple-100 to-orange-100 p-8 rounded-xl shadow-lg">
+                <h3 class="text-2xl font-bold text-center mb-4 text-gray-800">💼 Serviços Disponíveis</h3>
+                <p class="text-center text-gray-700 mb-4">
+                    Representação de Artistas | Booking | Turnês | Festivais | Eventos Privados
+                </p>
+                <p class="text-center text-lg font-semibold text-purple-900">
+                    Entre em contacto para mais informações!
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Admin Login -->
+    <div id="admin-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center">
+        <div class="bg-white p-8 rounded-lg shadow-xl max-w-md w-full mx-4">
+            <h3 class="text-2xl font-bold mb-4 text-center">Painel Admin</h3>
+            <input type="password" id="admin-password" placeholder="Senha" class="w-full p-3 border rounded mb-4">
+            <button onclick="adminLogin()" class="w-full bg-purple-600 text-white py-3 rounded hover:bg-purple-700">Entrar</button>
+            <button onclick="toggleAdmin()" class="w-full mt-2 text-gray-600 hover:text-gray-800">Cancelar</button>
+            <p class="text-sm text-gray-500 mt-4 text-center">Senha: admin6721</p>
+        </div>
+    </div>
+
+    <!-- Rodapé -->
+    <footer class="bg-black text-white py-8 mt-16 border-t-4 border-cyan-400">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-lg font-semibold mb-2 text-cyan-400">6721 Produções</p>
+            <p>Eventos com alma e propósito</p>
+            <p class="mt-4 text-sm text-gray-400">© 2025 6721 Produções. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        let isAdmin = false;
+        let siteData = {
+            futureEvents: [
+                {id: 1, title: 'Noite Solidária de Fado', date: '15 Nov 2025', location: 'Teatro Municipal, Porto', description: 'Uma noite mágica de fado com artistas locais', image: 'https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=600'},
+                {id: 2, title: 'Festival Rock Solidário', date: '20 Dez 2025', location: 'Pavilhão Multiusos, Espinho', description: 'Bandas locais reunidas por uma causa', image: 'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=600'}
+            ],
+            pastEvents: [
+                {id: 1, title: 'Festival Verão Solidário 2025', date: '20 Jul 2025', location: 'Praia de Espinho', image: 'https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=600'},
+                {id: 2, title: 'Concerto de Natal 2024', date: '15 Dez 2024', location: 'Igreja Matriz', image: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600'}
+            ],
+            news: [
+                {id: 1, title: 'Novo Evento Anunciado', date: '01 Set 2025', content: 'Prepare-se para uma noite inesquecível de fado...', image: 'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=600'},
+                {id: 2, title: 'Parceria com IPSS Local', date: '15 Ago 2025', content: 'Orgulhosos de apoiar a comunidade...', image: 'https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=600'}
+            ]
+        };
+
+        function showPage(page) {
+            document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`page-${page}`).classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function toggleAdmin() {
+            document.getElementById('admin-modal').classList.toggle('hidden');
+        }
+
+        function adminLogin() {
+            const password = document.getElementById('admin-password').value;
+            if (password === 'admin6721') {
+                isAdmin = true;
+                document.querySelectorAll('.admin-only').forEach(el => el.classList.remove('hidden'));
+                document.getElementById('admin-btn').textContent = 'Sair Admin';
+                document.getElementById('admin-btn').onclick = () => {
+                    isAdmin = false;
+                    document.querySelectorAll('.admin-only').forEach(el => el.classList.add('hidden'));
+                    document.getElementById('admin-btn').textContent = 'Admin';
+                    document.getElementById('admin-btn').onclick = toggleAdmin;
+                    renderEvents();
+                };
+                toggleAdmin();
+                renderEvents();
+                document.getElementById('mission-text').value = document.getElementById('mission-display').textContent.trim();
+            } else {
+                alert('Senha incorreta!');
+            }
+        }
+
+        function renderEvents() {
+            // Eventos futuros
+            const futureContainer = document.getElementById('future-events');
+            futureContainer.innerHTML = siteData.futureEvents.map(event => `
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                    <img src="${event.image}" alt="${event.title}" class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold mb-2 text-purple-900">${event.title}</h4>
+                        <p class="text-gray-600 mb-2">📅 ${event.date}</p>
+                        <p class="text-gray-600 mb-3">📍 ${event.location}</p>
+                        <p class="text-gray-700 mb-4">${event.description}</p>
+                        ${isAdmin ? `
+                            <button onclick="deleteEvent(${event.id}, 'future')" class="bg-red-500 text-white px-4 py-2 rounded">🗑️ Eliminar</button>
+                        ` : `
+                            <button class="bg-orange-500 text-white px-6 py-2 rounded-full hover:bg-orange-600">Comprar Bilhetes</button>
+                        `}
+                    </div>
+                </div>
+            `).join('');
+
+            // Eventos passados
+            const pastContainer = document.getElementById('past-events');
+            pastContainer.innerHTML = siteData.pastEvents.map(event => `
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                    <img src="${event.image}" alt="${event.title}" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h4 class="font-bold text-purple-900">${event.title}</h4>
+                        <p class="text-sm text-gray-600">${event.date}</p>
+                        ${isAdmin ? `<button onclick="deleteEvent(${event.id}, 'past')" class="mt-2 bg-red-500 text-white px-3 py-1 rounded text-sm">🗑️</button>` : ''}
+                    </div>
+                </div>
+            `).join('');
+
+            // Eventos na home
+            const homeContainer = document.getElementById('home-events');
+            homeContainer.innerHTML = siteData.futureEvents.slice(0, 3).map(event => `
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                    <img src="${event.image}" alt="${event.title}" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold mb-2 text-purple-900">${event.title}</h4>
+                        <p class="text-gray-600 mb-2">📅 ${event.date}</p>
+                        <p class="text-gray-600 mb-4">📍 ${event.location}</p>
+                        <button onclick="showPage('eventos')" class="bg-orange-500 text-white px-6 py-2 rounded-full hover:bg-orange-600">Saber Mais</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderNews() {
+            const newsContainer = document.getElementById('news-list');
+            newsContainer.innerHTML = siteData.news.map(article => `
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                    <img src="${article.image}" alt="${article.title}" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h4 class="font-bold mb-2 text-purple-900">${article.title}</h4>
+                        <p class="text-sm text-gray-500 mb-3">${article.date}</p>
+                        <p class="text-gray-700">${article.content}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addEvent(type) {
+            const title = prompt('Título do evento:');
+            if (!title) return;
+            const date = prompt('Data:');
+            const location = prompt('Local:');
+            const newEvent = {
+                id: Date.now(),
+                title: title || 'Novo Evento',
+                date: date || '',
+                location: location || '',
+                description: 'Descrição do evento',
+                image: 'https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=600'
+            };
+            
+            if (type === 'future') {
+                siteData.futureEvents.push(newEvent);
+            } else {
+                siteData.pastEvents.push(newEvent);
+            }
+            renderEvents();
+        }
+
+        function deleteEvent(id, type) {
+            if (confirm('Tem certeza que deseja eliminar este evento?')) {
+                if (type === 'future') {
+                    siteData.futureEvents = siteData.futureEvents.filter(e => e.id !== id);
+                } else {
+                    siteData.pastEvents = siteData.pastEvents.filter(e => e.id !== id);
+                }
+                renderEvents();
+            }
+        }
+
+        function saveMission() {
+            const text = document.getElementById('mission-text').value;
+            document.getElementById('mission-display').textContent = text;
+            alert('Texto guardado!');
+        }
+
+        function sendMessage() {
+            alert('Mensagem enviada com sucesso! Entraremos em contacto em breve.');
+        }
+
+        // Inicializar
+        renderEvents();
+        renderNews();
+    </script>
+</body>
+</html>
